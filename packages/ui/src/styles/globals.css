@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Neutral scale — warm off-white base */
+  --color-background: hsl(30 20% 99%);
+  --color-foreground: hsl(30 5% 12%);
+  --color-card: hsl(30 20% 99%);
+  --color-card-foreground: hsl(30 5% 12%);
+  --color-popover: hsl(30 20% 99%);
+  --color-popover-foreground: hsl(30 5% 12%);
+  --color-muted: hsl(30 10% 96%);
+  --color-muted-foreground: hsl(30 5% 45%);
+  --color-border: hsl(30 10% 90%);
+  --color-input: hsl(30 10% 90%);
+  --color-ring: hsl(185 60% 35%);
+
+  /* Primary — teal */
+  --color-primary: hsl(185 60% 35%);
+  --color-primary-foreground: hsl(30 20% 99%);
+  --color-secondary: hsl(30 10% 96%);
+  --color-secondary-foreground: hsl(30 5% 20%);
+  --color-accent: hsl(30 10% 94%);
+  --color-accent-foreground: hsl(30 5% 20%);
+  --color-destructive: hsl(0 60% 48%);
+  --color-destructive-foreground: hsl(30 20% 99%);
+
+  --radius: 0.375rem;
+
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-background: hsl(30 5% 8%);
+    --color-foreground: hsl(30 10% 92%);
+    --color-card: hsl(30 5% 10%);
+    --color-card-foreground: hsl(30 10% 92%);
+    --color-popover: hsl(30 5% 10%);
+    --color-popover-foreground: hsl(30 10% 92%);
+    --color-muted: hsl(30 5% 14%);
+    --color-muted-foreground: hsl(30 5% 60%);
+    --color-border: hsl(30 5% 18%);
+    --color-input: hsl(30 5% 18%);
+    --color-ring: hsl(185 55% 55%);
+    --color-primary: hsl(185 55% 55%);
+    --color-primary-foreground: hsl(30 5% 8%);
+    --color-secondary: hsl(30 5% 14%);
+    --color-secondary-foreground: hsl(30 10% 92%);
+    --color-accent: hsl(30 5% 16%);
+    --color-accent-foreground: hsl(30 10% 92%);
+    --color-destructive: hsl(0 55% 52%);
+    --color-destructive-foreground: hsl(30 10% 92%);
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+}
+
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}

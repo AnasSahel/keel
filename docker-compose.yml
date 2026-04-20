@@ -1,0 +1,24 @@
+# Local dev stack: Postgres only.
+# For day-to-day frontend work, use `pnpm dev` (Next dev server with HMR).
+#
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keel
+      POSTGRES_USER: keel
+      POSTGRES_PASSWORD: keel
+    ports:
+      - "55432:5432"
+    volumes:
+      - keel_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keel -d keel"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  keel_pg_data:

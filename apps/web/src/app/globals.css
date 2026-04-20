@@ -1,0 +1,4 @@
+@import "@keel/ui/styles.css";
+
+@source "../../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../../node_modules/@keel/ui/src/**/*.{ts,tsx}";
