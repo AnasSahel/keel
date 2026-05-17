@@ -1,0 +1,24 @@
+{
+  "name": "@keel/auth",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@keel/db": "workspace:*",
+    "better-auth": "^1.6.4",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@keel/tsconfig": "workspace:*",
+    "typescript": "^5.7.2"
+  }
+}

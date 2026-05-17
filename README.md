@@ -17,6 +17,21 @@ debugger**.
 - Dokploy deployment
 - Drizzle + Postgres (planned)
 
+## Dev setup
+
+```bash
+cp .env.example .env
+# Generate a dev master key for envelope encryption of tenant secrets:
+echo "KEEL_MASTER_KEY=$(openssl rand -base64 32)" >> .env
+# Generate a better-auth signing secret:
+echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> .env
+
+docker compose up -d                       # Postgres on :55432
+pnpm install
+pnpm --filter @keel/db db:migrate          # apply schema
+pnpm dev                                   # Next on :3010
+```
+
 ## Roadmap
 
 - [ ] v0 — Visual transforms editor & debugger

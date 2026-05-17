@@ -1,6 +1,10 @@
+import Link from "next/link";
 import { Button } from "@keel/ui";
+import { getSession } from "@/lib/session";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await getSession();
+
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 py-16">
       <div className="flex flex-col gap-2">
@@ -17,8 +21,23 @@ export default function HomePage() {
       </p>
 
       <div className="flex flex-wrap gap-3 pt-2">
-        <Button>Get started</Button>
-        <Button variant="secondary">Docs</Button>
+        {session ? (
+          <>
+            <Button asChild>
+              <Link href="/settings/tenant">Tenant settings</Link>
+            </Button>
+            <Button variant="secondary">Docs</Button>
+          </>
+        ) : (
+          <>
+            <Button asChild>
+              <Link href="/register">Get started</Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href="/login">Sign in</Link>
+            </Button>
+          </>
+        )}
       </div>
     </main>
   );
